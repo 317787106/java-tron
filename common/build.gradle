@@ -21,7 +21,7 @@ dependencies {
     api 'org.aspectj:aspectjrt:1.9.8'
     api 'org.aspectj:aspectjweaver:1.9.8'
     api 'org.aspectj:aspectjtools:1.9.8'
-    api group: 'io.github.tronprotocol', name: 'libp2p', version: '2.2.9',{
+    api('com.github.tronprotocol:libp2p:release-v2.3.0-SNAPSHOT') {
         exclude group: 'io.grpc', module: 'grpc-context'
         exclude group: 'io.grpc', module: 'grpc-core'
         exclude group: 'io.grpc', module: 'grpc-netty'
@@ -36,7 +36,9 @@ dependencies {
         exclude group: 'pull-parser', module: 'pull-parser'
         exclude group: 'xpp3', module: 'xpp3'
         exclude group: 'org.bouncycastle', module: 'bcprov-jdk18on'
-        exclude group: 'org.bouncycastle', module: 'bcutil-jdk18on'
+    }
+    constraints {
+        runtimeOnly "org.bouncycastle:bcpkix-jdk18on:${rootProject.bouncyCastleVersion}!!"
     }
     api project(":protocol")
     api project(":platform")
